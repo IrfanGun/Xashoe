@@ -1,0 +1,17 @@
+[
+  {
+    "title": "Lightning Docs",
+    "summary": "AI-assisted documentation site with instant search and MDX content.",
+    "tag": "Astro"
+  },
+  {
+    "title": "LaunchPad",
+    "summary": "Multi-tenant landing page generator with theme presets.",
+    "tag": "Astro"
+  },
+  {
+    "title": "Pulse Dashboard",
+    "summary": "Real-time metrics dashboard with API polling and charts.",
+    "tag": "Astro"
+  }
+]

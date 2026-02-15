@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: theme('fontFamily.body');
+}
+
+a {
+  @apply transition-colors duration-200;
+}
+
+/* Enforce no shadows and capped radii per design request */
+:root {
+  --radius-md: 0.375rem; /* Tailwind rounded-md */
+}
+
+[class*="shadow"] {
+  box-shadow: none !important;
+}
+
+.rounded-full,
+.rounded-3xl,
+.rounded-2xl,
+.rounded-xl,
+.rounded-lg {
+  border-radius: var(--radius-md) !important;
+}
+
+.carousel-track {
+  gap: 16px;
+}
+.carousel-card {
+  flex: 0 0 calc(33.333% - 10.6px);
+}
+@media (max-width: 1024px) {
+  .carousel-card {
+    flex: 0 0 calc(50% - 12px);
+  }
+}
+@media (max-width: 640px) {
+  .carousel-card {
+    flex: 0 0 100%;
+  }
+}
+
+/* Product card styling to match reference */
+.product-card {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+  background: white;
+  transition: transform 0.2s ease;
+}
+.product-card:hover {
+  transform: translateY(-4px);
+}
+.product-card__media {
+  background: #f3f4f6;
+  border-radius: var(--radius-md);
+  height: 160px;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+.product-card__media img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+.product-card__title {
+  font-family: theme('fontFamily.display');
+  font-size: 0.95rem;
+  color: #0f172a;
+  line-height: 1.25;
+}
+.product-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: #475569;
+}
+.product-card__price {
+  color: #ff9217;
+  font-weight: 700;
+}
+.product-card__cta {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-md);
+  padding: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #fff;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.product-card__cta:hover {
+  border-color: #ff9217;
+  color: #ff9217;
+  background: #fff8f2;
+}
+
+/* Cart dropdown */
+.cart-popup {
+  position: absolute;
+  right: 0;
+  top: 110%;
+  width: 320px;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-md);
+  padding: 12px;
+  box-shadow: none;
+  display: none;
+  z-index: 40;
+}
+.cart-popup.active { display: grid; grid-template-rows: auto 1fr auto; gap: 10px; }
+.cart-popup .cart-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: grid;
+  gap: 8px;
+}
+.cart-popup .cart-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-md);
+  padding: 8px;
+}
+.cart-popup .cart-item img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+.cart-popup .cart-footer {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 8px;
+  display: grid;
+  gap: 6px;
+}
+.cart-popup .cart-btn {
+  border: 1px solid #e5e7eb;
+  border-radius: var(--radius-md);
+  padding: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.cart-popup .cart-btn.primary {
+  background: #ff9217;
+  border-color: #ff9217;
+  color: #fff;
+}
+.cart-popup .cart-btn.primary:hover { background: #e8790b; }
+.cart-popup .cart-btn:hover { border-color: #ff9217; color: #ff9217; }
+
+/* Entrance animations */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.7s ease forwards;
+}
+.fade-up.delay-1 { animation-delay: 0.1s; }
+.fade-up.delay-2 { animation-delay: 0.2s; }
+.fade-up.delay-3 { animation-delay: 0.3s; }
+.fade-up.delay-4 { animation-delay: 0.4s; }
+
+/* Scroll-trigger helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee strip */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  position: relative;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee__track {
+  display: flex;
+  gap: 32px;
+  width: fit-content;
+  animation: marquee 16s linear infinite;
+  will-change: transform;
+  transition: animation-duration 0.2s ease;
+}
+.marquee__item {
+  white-space: nowrap;
+  font-weight: 600;
+  color: #94a3b8;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+.marquee__item:hover {
+  color: #ff9217;
+  transform: scale(1.04);
+}
